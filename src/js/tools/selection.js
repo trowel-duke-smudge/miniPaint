@@ -11,7 +11,7 @@ var instance = null;
 
 class Selection_class extends Base_tools_class {
 
-	constructor(ctx) {
+	constructor(ctx, ctx_overlay) {
 		super();
 
 		//singleton
@@ -48,7 +48,7 @@ class Selection_class extends Base_tools_class {
 			},
 		};
 		this.mousedown_selection = null;
-		this.Base_selection = new Base_selection_class(ctx, sel_config, this.name);
+		this.Base_selection = new Base_selection_class(ctx, sel_config, this.name, ctx_overlay);
 		this.GUI_tools = new GUI_tools_class();
 	}
 
@@ -64,6 +64,9 @@ class Selection_class extends Base_tools_class {
 		});
 		document.addEventListener('mouseup', function (event) {
 			_this.dragEnd(event);
+		});
+		document.addEventListener('dblclick', function(event) {
+			_this.doubleClick(event);
 		});
 
 		// collect touch events
@@ -229,6 +232,29 @@ class Selection_class extends Base_tools_class {
 			app.State.do_action(
 				new app.Actions.Set_selection_action(this.selection.x, this.selection.y, this.selection.width, this.selection.height, this.mousedown_selection)
 			);
+		}
+	}
+
+	doubleClick(e) {
+		var mouse = this.get_mouse_info(e);
+		const { x, y, width, height } = this.Base_selection.click_details;
+		const xf_mouse = new DOMMatrix()
+			.translateSelf(x + width / 2, y + height / 2)
+			.rotateSelf(config.layer.rotate)
+			.translateSelf(-(x + width / 2), -(y + height / 2))
+			.invertSelf()
+			.transformPoint(new DOMPoint(mouse.click_x, mouse.click_y));
+		if (
+			xf_mouse.x >= x
+			&& xf_mouse.x <= x + width
+			&& xf_mouse.y >= y
+			&& xf_mouse.y <= y + height
+		) {
+			if (config.layer.type == 'text') {
+				app.State.do_action(
+					new app.Actions.Activate_tool_action('text')
+				);
+			}
 		}
 	}
 

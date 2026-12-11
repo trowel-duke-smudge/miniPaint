@@ -232,6 +232,11 @@ const menuDefinition = [
 				target: 'image/rotate.rotate'
 			},
 			{
+				name: 'Skew',
+				ellipsis: true,
+				target: 'image/skew.skew'
+			},
+			{
 				name: 'Flip',
 				children: [
 					{
@@ -629,6 +634,10 @@ const menuDefinition = [
 					{
 						name: 'SQUOOSH - Compress and Compare Images',
 						href: 'https://squoosh.app'
+					},
+					{
+						name: 'OPENGRAPHICA - Image Editor',
+						href: 'https://opengraphica.com'
 					}
 				]
 			},
